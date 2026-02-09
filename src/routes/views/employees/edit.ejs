@@ -1,0 +1,74 @@
+<h1 class="h3 mb-3">Uredi zaposlenika</h1>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <% if (error) { %>
+      <div class="alert alert-danger"><%= error %></div>
+    <% } %>
+
+    <form method="POST" action="/employees/<%= employee.id %>" class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label">Ime *</label>
+        <input class="form-control" name="first_name" value="<%= employee.first_name || "" %>" required>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Prezime *</label>
+        <input class="form-control" name="last_name" value="<%= employee.last_name || "" %>" required>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Email *</label>
+        <input type="email" class="form-control" name="email" value="<%= employee.email || "" %>" required>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Telefon</label>
+        <input class="form-control" name="phone" value="<%= employee.phone || "" %>">
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Odjel</label>
+        <input class="form-control" name="department" value="<%= employee.department || "" %>">
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Uloga</label>
+        <input class="form-control" name="role" value="<%= employee.role || "" %>">
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Datum početka</label>
+        <input type="date" class="form-control" name="start_date" value="<%= employee.start_date || "" %>">
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Status onboardinga</label>
+        <% const current = employee.status || "Offer accepted"; %>
+        <select class="form-select" name="status">
+          <% ["Offer accepted","Pre-boarding","Day 1","Week 1","Completed","On hold"].forEach(s => { %>
+            <option value="<%= s %>" <%= current === s ? "selected" : "" %>><%= s %></option>
+          <% }) %>
+        </select>
+      </div>
+
+      <div class="col-12">
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" name="status_mode" value="auto"
+            <%= (employee.status_mode === "auto") ? "checked" : "" %>>
+          <label class="form-check-label">
+            Auto status (status se mijenja prema taskovima)
+          </label>
+        </div>
+        <div class="text-muted small">
+          Ako nije uključeno, status ostaje ručno postavljen (manual override).
+        </div>
+      </div>
+
+      <div class="col-12 d-flex gap-2">
+        <button class="btn btn-success">Spremi promjene</button>
+        <a class="btn btn-outline-secondary" href="/employees/<%= employee.id %>">Odustani</a>
+      </div>
+    </form>
+  </div>
+</div>

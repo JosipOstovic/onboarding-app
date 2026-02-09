@@ -1,0 +1,61 @@
+<div class="d-flex flex-wrap gap-2 align-items-center justify-content-between mb-3">
+  <h1 class="h3 mb-0">Zaposlenici</h1>
+
+  <form class="d-flex gap-2" method="GET" action="/employees">
+    <input class="form-control" name="q" placeholder="Pretraži (ime, email, odjel...)" value="<%= q %>">
+
+    <select class="form-select" name="status" style="max-width: 200px;">
+      <option value="">Svi statusi</option>
+      <% ["Offer accepted","Pre-boarding","Day 1","Week 1","Completed","On hold"].forEach(s => { %>
+        <option value="<%= s %>" <%= (status === s) ? "selected" : "" %>><%= s %></option>
+      <% }) %>
+    </select>
+
+    <button class="btn btn-primary">Traži</button>
+
+    <% if (q || status) { %>
+      <a class="btn btn-outline-secondary" href="/employees">Reset</a>
+    <% } %>
+  </form>
+</div>
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-striped mb-0 align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>#</th>
+          <th>Ime i prezime</th>
+          <th>Email</th>
+          <th>Odjel</th>
+          <th>Uloga</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (employees.length === 0) { %>
+          <tr>
+            <td colspan="7" class="text-center py-4 text-muted">Nema rezultata.</td>
+          </tr>
+        <% } %>
+
+        <% employees.forEach(e => { %>
+          <tr>
+            <td><%= e.id %></td>
+            <td><strong><%= e.first_name %> <%= e.last_name %></strong></td>
+            <td><%= e.email %></td>
+            <td><%= e.department || "-" %></td>
+            <td><%= e.role || "-" %></td>
+            <td>
+              <span class="badge bg-info text-dark"><%= e.status %></span>
+            </td>
+            <td class="text-end">
+              <a class="btn btn-sm btn-outline-primary" href="/employees/<%= e.id %>">Detalji</a>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
